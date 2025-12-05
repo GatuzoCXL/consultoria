@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Profesional - Leonardo Vargas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos para un look profesional -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Animación suave para la entrada de elementos */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- ENCABEZADO / HÉROE (Actividad 1: Imagen de Marca) -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white pt-12 pb-24 px-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <div class="relative z-10 max-w-md mx-auto fade-in">
+            <!-- ESPACIO PARA TU FOTO DE PERFIL -->
+            <!-- INSTRUCCIÓN: Reemplaza 'src' con la ruta de tu foto (ej. 'foto-perfil.jpg') -->
+            <div class="mx-auto w-32 h-32 rounded-full bg-white p-1 shadow-xl overflow-hidden mb-6 flex items-center justify-center">
+                <img src="fotoperfil.png" alt="Foto de Leonardo Vargas" class="w-full h-full object-cover rounded-full">
+            </div>
+            
+            <h1 class="text-3xl font-bold mb-2">Leonardo Vargas</h1>
+            <p class="text-blue-100 text-lg mb-6">Desarrollador de Software | Entusiasta de la Tecnología</p>
+            
+            <!-- Botones de Contacto Rápido -->
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="mailto:tu-email@ejemplo.com" class="bg-white/10 hover:bg-white/20 border border-white/30 transition px-4 py-2 rounded-full flex items-center gap-2 text-sm backdrop-blur-sm">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Contactar
+                </a>
+                <a href="#" onclick="alert('Aquí iría el enlace a tu CV descargable')" class="bg-white text-blue-800 hover:bg-blue-50 transition px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold shadow-lg">
+                    <i data-lucide="file-text" class="w-4 h-4"></i> Descargar CV
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="max-w-2xl mx-auto px-4 -mt-16 relative z-20 pb-12 space-y-8">
+
+        <!-- TARJETA DE ENLACES PROFESIONALES (Actividad 1) -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i data-lucide="briefcase" class="text-blue-600"></i> Perfil Profesional
+            </h2>
+            <div class="grid grid-cols-1 gap-4">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/leonardo-vargas-81a118387" target="_blank" class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md hover:border-blue-100 hover:bg-blue-50 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-blue-600 p-2 rounded-lg text-white">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 group-hover:text-blue-700">LinkedIn</h3>
+                            <p class="text-xs text-gray-500">Conecta conmigo profesionalmente</p>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="text-gray-400 group-hover:text-blue-600 w-5 h-5"></i>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/GatuzoCXL" target="_blank" class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md hover:border-gray-300 hover:bg-gray-50 transition group">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-gray-900 p-2 rounded-lg text-white">
+                            <i data-lucide="github" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 group-hover:text-gray-700">GitHub</h3>
+                            <p class="text-xs text-gray-500">Revisa mis repositorios y código</p>
+                        </div>
+                    </div>
+                    <i data-lucide="external-link" class="text-gray-400 group-hover:text-gray-900 w-5 h-5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE NETWORKING (Actividad 2) -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in" style="animation-delay: 0.2s;">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i data-lucide="users" class="text-indigo-600"></i> Networking y Cultura
+            </h2>
+            <p class="text-sm text-gray-600 mb-4">Evidencia de participación en eventos culturales y artísticos para fortalecer mi red de contactos.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- FOTO 1 - ESPACIO RESERVADO -->
+                <div class="group relative aspect-video bg-gray-100 rounded-xl overflow-hidden border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-center p-4 hover:border-indigo-400 transition cursor-pointer">
+                    <!-- INSTRUCCIÓN: Elimina el icono y texto abajo e inserta tu imagen así: <img src="ruta-de-foto1.jpg" class="absolute inset-0 w-full h-full object-cover"> -->
+                    <i data-lucide="image-plus" class="w-8 h-8 text-gray-400 mb-2 group-hover:text-indigo-500"></i>
+                    <span class="text-xs text-gray-500 font-medium">Evento Cultural 1<br>(Coloca tu foto aquí)</span>
+                </div>
+
+                <!-- FOTO 2 - ESPACIO RESERVADO -->
+                <div class="group relative aspect-video bg-gray-100 rounded-xl overflow-hidden border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-center p-4 hover:border-indigo-400 transition cursor-pointer">
+                    <!-- INSTRUCCIÓN: Elimina el icono y texto abajo e inserta tu imagen -->
+                    <i data-lucide="image-plus" class="w-8 h-8 text-gray-400 mb-2 group-hover:text-indigo-500"></i>
+                    <span class="text-xs text-gray-500 font-medium">Networking / Charla<br>(Coloca tu foto aquí)</span>
+                </div>
+            </div>
+            
+            <div class="mt-4 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
+                <h4 class="text-sm font-semibold text-indigo-800 mb-1">Reflexión sobre Networking:</h4>
+                <p class="text-xs text-indigo-700">"Participar en estos eventos me permitió conocer profesionales del sector y entender mejor la intersección entre tecnología y cultura local."</p>
+            </div>
+        </section>
+
+        <!-- PODCAST (Actividad 3) -->
+        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in" style="animation-delay: 0.4s;">
+            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                <i data-lucide="mic" class="text-green-600"></i> Mi Podcast
+            </h2>
+            <p class="text-sm text-gray-600 mb-4">Reflexión sobre los aprendizajes del curso y su aplicación práctica.</p>
+            
+            <!-- Embed de Spotify -->
+            <div class="rounded-xl overflow-hidden shadow-sm border border-gray-200">
+                <!-- He convertido tu enlace normal a un enlace 'embed' -->
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/3IapMD7GdzUkEmofL0BUld?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+
+            <div class="mt-4">
+                <h3 class="font-semibold text-gray-800 text-sm">Sobre este episodio:</h3>
+                <p class="text-sm text-gray-600 mt-1">
+                    En este episodio discuto las competencias clave desarrolladas durante el proyecto final y cómo la marca personal influye en el éxito profesional.
+                </p>
+            </div>
+        </section>
+
+        <!-- FOOTER / QR -->
+        <footer class="text-center pt-8 text-gray-400 text-xs">
+            <p>© 2025 Leonardo Vargas. Todos los derechos reservados.</p>
+            <p class="mt-1">Proyecto Final de Desarrollo Profesional.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
