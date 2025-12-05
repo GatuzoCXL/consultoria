@@ -164,12 +164,15 @@ window.addEventListener('scroll', () => {
         
         if (scrolled <= fadeStart) {
             header.style.opacity = '1';
+            header.style.pointerEvents = 'auto';
         } else if (scrolled >= fadeEnd) {
             header.style.opacity = '0';
             header.style.pointerEvents = 'none';
         } else {
             const fadeProgress = (scrolled - fadeStart) / (fadeEnd - fadeStart);
             header.style.opacity = (1 - fadeProgress).toString();
+            // Mantener los botones clickeables mientras haya algo de opacidad
+            header.style.pointerEvents = 'auto';
         }
     }
 });
