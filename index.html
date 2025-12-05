@@ -3,149 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio Profesional - Leonardo Vargas</title>
+    <title>Leonardo Vargas - Portafolio Profesional</title>
+    
+    <!-- Estilos externos -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos para un look profesional -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Iconos Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        /* Animación suave para la entrada de elementos */
-        .fade-in {
-            animation: fadeIn 0.8s ease-in;
-        }
-        @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-</head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+    
 
-    <!-- ENCABEZADO / HÉROE (Actividad 1: Imagen de Marca) -->
-    <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white pt-12 pb-24 px-6 text-center relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased transition-colors duration-500">
+
+    <!-- BOTÓN FLOTANTE MODO OSCURO -->
+    <button onclick="toggleDarkMode()" class="fixed top-6 right-6 z-50 glass p-3 rounded-full hover:scale-110 transition-all shadow-lg group">
+        <i data-lucide="moon" class="w-6 h-6 text-white dark-icon"></i>
+        <i data-lucide="sun" class="w-6 h-6 text-yellow-300 light-icon hidden"></i>
+    </button>
+
+    <!-- HEADER / HERO SECTION -->
+    <header class="animated-gradient min-h-screen flex items-center justify-center relative overflow-hidden text-center px-4">
         
-        <div class="relative z-10 max-w-md mx-auto fade-in">
-            <!-- ESPACIO PARA TU FOTO DE PERFIL -->
-            <!-- INSTRUCCIÓN: Reemplaza 'src' con la ruta de tu foto (ej. 'foto-perfil.jpg') -->
-            <div class="mx-auto w-32 h-32 rounded-full bg-white p-1 shadow-xl overflow-hidden mb-6 flex items-center justify-center">
-                <img src="fotoperfil.png" alt="Foto de Leonardo Vargas" class="w-full h-full object-cover rounded-full">
+        <!-- Partículas decorativas -->
+        <div class="particle" style="width: 100px; height: 100px; top: 10%; left: 10%;"></div>
+        <div class="particle" style="width: 60px; height: 60px; top: 40%; right: 15%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 80px; height: 80px; bottom: 10%; left: 20%; animation-delay: 4s;"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <!-- Foto de perfil con borde brillante -->
+            <div class="mx-auto w-40 h-40 rounded-full p-2 mb-8 bg-white/20 backdrop-blur-sm shadow-2xl relative">
+                <div class="absolute inset-0 rounded-full border-2 border-yellow-300 opacity-50 animate-pulse"></div>
+                <img src="fotoperfil.png" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Leonardo'" alt="Leonardo Vargas" class="w-full h-full object-cover rounded-full border-4 border-white">
             </div>
+
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 drop-shadow-md">Leonardo Vargas</h1>
             
-            <h1 class="text-3xl font-bold mb-2">Leonardo Vargas</h1>
-            <p class="text-blue-100 text-lg mb-6">Desarrollador de Software | Entusiasta de la Tecnología</p>
-            
-            <!-- Botones de Contacto Rápido -->
+            <div class="h-12 mb-8 flex justify-center">
+                <p class="text-xl md:text-2xl text-green-50 font-mono typing-container">Desarrollador de Software | 💚</p>
+            </div>
+
+            <!-- Botones Hero -->
             <div class="flex justify-center gap-4 flex-wrap">
-                <a href="mailto:tu-email@ejemplo.com" class="bg-white/10 hover:bg-white/20 border border-white/30 transition px-4 py-2 rounded-full flex items-center gap-2 text-sm backdrop-blur-sm">
-                    <i data-lucide="mail" class="w-4 h-4"></i> Contactar
-                </a>
-                <a href="#" onclick="alert('Aquí iría el enlace a tu CV descargable')" class="bg-white text-blue-800 hover:bg-blue-50 transition px-4 py-2 rounded-full flex items-center gap-2 text-sm font-semibold shadow-lg">
-                    <i data-lucide="file-text" class="w-4 h-4"></i> Descargar CV
+                <button onclick="toggleModal()" class="bg-white text-green-700 hover:bg-green-50 px-8 py-3 rounded-full font-bold shadow-lg transform hover:-translate-y-1 transition flex items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5"></i> Contáctame
+                </button>
+                <a href="20080.pdf" download class="bg-green-800/40 border border-green-200/50 text-white hover:bg-green-800/60 px-8 py-3 rounded-full font-bold shadow-lg backdrop-blur-sm transform hover:-translate-y-1 transition flex items-center gap-2">
+                    <i data-lucide="file-down" class="w-5 h-5"></i> CV
                 </a>
             </div>
+        </div>
+
+        <!-- Indicador de scroll -->
+        <div class="absolute bottom-10 animate-bounce text-white/80">
+            <i data-lucide="chevron-down" class="w-10 h-10"></i>
         </div>
     </header>
 
     <!-- CONTENEDOR PRINCIPAL -->
-    <main class="max-w-2xl mx-auto px-4 -mt-16 relative z-20 pb-12 space-y-8">
+    <main class="max-w-6xl mx-auto px-6 py-20 space-y-24">
 
-        <!-- TARJETA DE ENLACES PROFESIONALES (Actividad 1) -->
-        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in">
-            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <i data-lucide="briefcase" class="text-blue-600"></i> Perfil Profesional
-            </h2>
-            <div class="grid grid-cols-1 gap-4">
-                <!-- LinkedIn -->
-                <a href="https://www.linkedin.com/in/leonardo-vargas-81a118387" target="_blank" class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md hover:border-blue-100 hover:bg-blue-50 transition group">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-blue-600 p-2 rounded-lg text-white">
-                            <i data-lucide="linkedin" class="w-6 h-6"></i>
-                        </div>
+        <!-- SECCIÓN: SOBRE MÍ & SKILLS -->
+        <section class="scroll-reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-green-700 dark:text-green-400 mb-2 inline-block border-b-4 border-yellow-400">Mis Habilidades</h2>
+                <p class="text-gray-600 mt-2">Tecnologías que domino y disfruto</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <!-- Tarjeta de Skills -->
+                <div class="glass-card rounded-3xl p-8 shadow-xl card-3d">
+                    <div class="space-y-6">
+                        <!-- Skill 1 -->
                         <div>
-                            <h3 class="font-semibold text-gray-900 group-hover:text-blue-700">LinkedIn</h3>
-                            <p class="text-xs text-gray-500">Conecta conmigo profesionalmente</p>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-bold text-gray-700">Python</span>
+                                <span class="text-green-600 font-bold">90%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-green-500 to-green-300" style="width: 0%" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-bold text-gray-700">JavaScript / Frontend</span>
+                                <span class="text-yellow-500 font-bold">85%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-yellow-500 to-yellow-300" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="font-bold text-gray-700">Bases de Datos</span>
+                                <span class="text-green-600 font-bold">80%</span>
+                            </div>
+                            <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                                <div class="progress-fill h-full bg-gradient-to-r from-green-600 to-emerald-400" style="width: 0%" data-width="80%"></div>
+                            </div>
                         </div>
                     </div>
-                    <i data-lucide="external-link" class="text-gray-400 group-hover:text-blue-600 w-5 h-5"></i>
-                </a>
+                </div>
 
-                <!-- GitHub -->
-                <a href="https://github.com/GatuzoCXL" target="_blank" class="flex items-center justify-between p-4 border border-gray-100 rounded-xl hover:shadow-md hover:border-gray-300 hover:bg-gray-50 transition group">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-gray-900 p-2 rounded-lg text-white">
-                            <i data-lucide="github" class="w-6 h-6"></i>
+                <!-- Tarjetas de Enlaces (LinkedIn/GitHub) -->
+                <div class="space-y-4">
+                    <a href="https://www.linkedin.com/in/leonardo-vargas-81a118387" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-green-400 transition group card-3d cursor-pointer block">
+                        <div class="bg-blue-600 text-white p-3 rounded-xl shadow-lg group-hover:scale-110 transition">
+                            <i data-lucide="linkedin" class="w-8 h-8"></i>
                         </div>
                         <div>
-                            <h3 class="font-semibold text-gray-900 group-hover:text-gray-700">GitHub</h3>
-                            <p class="text-xs text-gray-500">Revisa mis repositorios y código</p>
+                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-green-600 transition">LinkedIn</h3>
+                            <p class="text-sm text-gray-500">Mi perfil profesional</p>
                         </div>
+                        <i data-lucide="arrow-right" class="ml-auto text-gray-400 group-hover:translate-x-2 transition"></i>
+                    </a>
+
+                    <a href="https://github.com/GatuzoCXL" target="_blank" class="glass-card p-6 rounded-2xl flex items-center gap-4 hover:border-gray-800 transition group card-3d cursor-pointer block">
+                        <div class="bg-gray-900 text-white p-3 rounded-xl shadow-lg group-hover:scale-110 transition">
+                            <i data-lucide="github" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 group-hover:text-green-600 transition">GitHub</h3>
+                            <p class="text-sm text-gray-500">Mi código y repositorios</p>
+                        </div>
+                        <i data-lucide="arrow-right" class="ml-auto text-gray-400 group-hover:translate-x-2 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: NETWORKING (FOTOS) -->
+        <section class="scroll-reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-green-700 dark:text-green-400 mb-2 inline-block border-b-4 border-yellow-400">Networking</h2>
+                <p class="text-gray-600 mt-2">Conectando con la cultura y la tecnología</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Foto 1 -->
+                <div class="group relative aspect-video rounded-3xl overflow-hidden shadow-2xl card-3d">
+                    <img src="eventocultural1.jpg" onerror="this.src='https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000&auto=format&fit=crop'" alt="Evento Cultural 1" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <p class="text-white font-bold">Evento Cultural</p>
                     </div>
-                    <i data-lucide="external-link" class="text-gray-400 group-hover:text-gray-900 w-5 h-5"></i>
-                </a>
-            </div>
-        </section>
-
-        <!-- SECCIÓN DE NETWORKING (Actividad 2) -->
-        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in" style="animation-delay: 0.2s;">
-            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <i data-lucide="users" class="text-indigo-600"></i> Networking y Cultura
-            </h2>
-            <p class="text-sm text-gray-600 mb-4">Evidencia de participación en eventos culturales y artísticos para fortalecer mi red de contactos.</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- FOTO 1 - ESPACIO RESERVADO -->
-                <div class="group relative aspect-video bg-gray-100 rounded-xl overflow-hidden border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-center p-4 hover:border-indigo-400 transition cursor-pointer">
-                    <!-- INSTRUCCIÓN: Elimina el icono y texto abajo e inserta tu imagen así: <img src="ruta-de-foto1.jpg" class="absolute inset-0 w-full h-full object-cover"> -->
-                    <i data-lucide="image-plus" class="w-8 h-8 text-gray-400 mb-2 group-hover:text-indigo-500"></i>
-                    <span class="text-xs text-gray-500 font-medium">Evento Cultural 1<br>(Coloca tu foto aquí)</span>
                 </div>
-
-                <!-- FOTO 2 - ESPACIO RESERVADO -->
-                <div class="group relative aspect-video bg-gray-100 rounded-xl overflow-hidden border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-center p-4 hover:border-indigo-400 transition cursor-pointer">
-                    <!-- INSTRUCCIÓN: Elimina el icono y texto abajo e inserta tu imagen -->
-                    <i data-lucide="image-plus" class="w-8 h-8 text-gray-400 mb-2 group-hover:text-indigo-500"></i>
-                    <span class="text-xs text-gray-500 font-medium">Networking / Charla<br>(Coloca tu foto aquí)</span>
+                <!-- Foto 2 -->
+                <div class="group relative aspect-video rounded-3xl overflow-hidden shadow-2xl card-3d">
+                    <img src="eventocultural2.jpg" onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=1000&auto=format&fit=crop'" alt="Evento Cultural 2" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <p class="text-white font-bold">Networking </p>
+                    </div>
                 </div>
             </div>
-            
-            <div class="mt-4 bg-indigo-50 p-3 rounded-lg border border-indigo-100">
-                <h4 class="text-sm font-semibold text-indigo-800 mb-1">Reflexión sobre Networking:</h4>
-                <p class="text-xs text-indigo-700">"Participar en estos eventos me permitió conocer profesionales del sector y entender mejor la intersección entre tecnología y cultura local."</p>
-            </div>
         </section>
 
-        <!-- PODCAST (Actividad 3) -->
-        <section class="bg-white rounded-2xl shadow-lg p-6 fade-in" style="animation-delay: 0.4s;">
-            <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
-                <i data-lucide="mic" class="text-green-600"></i> Mi Podcast
-            </h2>
-            <p class="text-sm text-gray-600 mb-4">Reflexión sobre los aprendizajes del curso y su aplicación práctica.</p>
-            
-            <!-- Embed de Spotify -->
-            <div class="rounded-xl overflow-hidden shadow-sm border border-gray-200">
-                <!-- He convertido tu enlace normal a un enlace 'embed' -->
-                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/episode/3IapMD7GdzUkEmofL0BUld?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="mt-4">
-                <h3 class="font-semibold text-gray-800 text-sm">Sobre este episodio:</h3>
-                <p class="text-sm text-gray-600 mt-1">
-                    En este episodio discuto las competencias clave desarrolladas durante el proyecto final y cómo la marca personal influye en el éxito profesional.
-                </p>
+        <!-- SECCIÓN: PODCAST (Integración Corregida) -->
+        <section class="scroll-reveal">
+            <div class="glass-card rounded-3xl p-1 shadow-2xl overflow-hidden border-2 border-green-500/20">
+                <div class="bg-gradient-to-r from-green-600 to-emerald-600 p-6 text-white text-center md:text-left md:flex justify-between items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold flex items-center gap-2 justify-center md:justify-start">
+                            <i data-lucide="mic" class="w-6 h-6 text-yellow-300"></i> Mi Podcast
+                        </h3>
+                        <p class="text-green-100 text-sm">Reflexiones sobre aprendizaje y desarrollo profesional.</p>
+                    </div>
+                    <!-- Botón para ir a Spotify -->
+                    <a href="https://open.spotify.com/episode/3IapMD7GdzUkEmofL0BUld" target="_blank" class="hidden md:inline-flex bg-white text-green-700 px-4 py-2 rounded-full text-sm font-bold items-center gap-2 hover:bg-yellow-300 hover:text-green-900 transition">
+                        Escuchar en App <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                
+                <div class="p-6 bg-gray-50 dark:bg-slate-800">
+                    <!-- EMBED PEQUEÑO CORREGIDO -->
+                    <iframe 
+                        style="border-radius:12px" 
+                        src="https://open.spotify.com/embed/episode/3IapMD7GdzUkEmofL0BUld?utm_source=generator" 
+                        width="100%" 
+                        height="152" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                    </iframe>
+                </div>
             </div>
         </section>
-
-        <!-- FOOTER / QR -->
-        <footer class="text-center pt-8 text-gray-400 text-xs">
-            <p>© 2025 Leonardo Vargas. Todos los derechos reservados.</p>
-            <p class="mt-1">Proyecto Final de Desarrollo Profesional.</p>
-        </footer>
 
     </main>
 
-    <script>
-        // Inicializar iconos de Lucide
-        lucide.createIcons();
-    </script>
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-green-900/20"></div>
+        <div class="relative z-10">
+            <h3 class="text-2xl font-bold mb-4 text-yellow-400">¿Trabajamos juntos?</h3>
+            <p class="text-gray-400 mb-8">Siempre abierto a nuevas oportunidades.</p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.linkedin.com/in/leonardo-vargas-81a118387" target="_blank" class="hover:text-yellow-400 transition" title="LinkedIn">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+                <a href="https://github.com/GatuzoCXL" target="_blank" class="hover:text-yellow-400 transition" title="GitHub">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                </a>
+                <button onclick="toggleModal()" class="hover:text-yellow-400 transition" title="Contacto">
+                    <i data-lucide="mail" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-500">© 2025 Leonardo Vargas. Hecho con 💚 y código.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE CONTACTO -->
+    <div id="contactModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8 max-w-sm w-full transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800 dark:text-white">Contacto</h3>
+                <button onclick="toggleModal()" class="text-gray-400 hover:text-red-500"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            
+            <div class="space-y-4">
+                <a href="tel:+51919530281" class="flex items-center gap-4 p-4 rounded-xl bg-green-50 dark:bg-slate-700 hover:bg-green-100 transition group">
+                    <div class="bg-green-600 p-2 rounded-lg text-white"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Teléfono / WhatsApp</p>
+                        <p class="font-bold text-gray-800 dark:text-white group-hover:text-green-700">+51 919 530 281</p>
+                    </div>
+                </a>
+                
+                <a href="mailto:leonardo.vargas@tecsup.edu.pe" class="flex items-center gap-4 p-4 rounded-xl bg-yellow-50 dark:bg-slate-700 hover:bg-yellow-100 transition group">
+                    <div class="bg-yellow-500 p-2 rounded-lg text-white"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                    <div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Correo Institucional</p>
+                        <p class="font-bold text-gray-800 dark:text-white group-hover:text-yellow-700 break-all text-sm">leonardo.vargas@tecsup.edu.pe</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript externo -->
+    <script src="js/script.js"></script>
 </body>
 </html>

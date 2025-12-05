@@ -1,0 +1,26 @@
+# Documentación
+README.md
+
+# IDE y Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales
+*.tmp
+*.bak
+*.log
+
+# Node modules (si en el futuro usas npm)
+node_modules/
+
+# Archivos de compilación
+dist/
+build/
